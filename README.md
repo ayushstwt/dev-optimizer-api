@@ -163,6 +163,42 @@ http://localhost:8080
 ```
 
 ---
+## CURL
+```
+curl --location 'http://localhost:8080/api/v1/code/analyze' \
+--header 'Content-Type: application/json' \
+--header 'Accept: application/json' \
+--data '{
+  "code": "public class Test { public static void main(String[] args) { for(int i=0;i<10;i++){ System.out.println(i); } } }",
+  "language": "Java",
+  "level": "beginner"
+}'
+```
+
+## Response
+```
+{
+    "explanation": "This is a minimal Java program with a single class Test and a main method. The main method runs a for loop from i = 0 to i < 10 and prints each value of i to standard output. There are no inputs, no error handling, and no external resources used.",
+    "timeComplexity": "O(n) time where n is the loop bound (10 in this code). For the current literal bound (10) the cost is O(1) constant, but if the bound is considered variable the complexity is linear, O(n).",
+    "spaceComplexity": "O(1) constant extra space. The program uses a fixed number of primitive variables and no additional data structures.",
+    "improvements": [
+        "Replace the magic number 10 with a named constant (e.g. private static final int LIMIT = 10) or make it configurable via command-line arguments.",
+        "If used in a larger application, consider using a logging framework (e.g. java.util.logging or SLF4J) instead of System.out.println for better control over output and log levels.",
+        "If you want more concise/functional style, use IntStream.range(0, limit).forEach(System.out::println) (Java 8+), which makes the intent explicit.",
+        "Add a package declaration and class-level Javadoc to make the code suitable for inclusion in a codebase.",
+        "If you parameterize the bound, validate command-line arguments and handle NumberFormatException when parsing integers.",
+        "Add unit tests. To test printing, redirect or mock System.out so you can assert the output."
+    ],
+    "cleanCodeSuggestions": [
+        "Format code with consistent indentation and spacing: place braces and line breaks according to project style conventions.",
+        "Give the class a more descriptive name than Test if it represents a specific behavior or example.",
+        "Avoid embedding implementation details directly in main; extract logic into well-named methods for readability and testability (e.g., printRange(int limit)).",
+        "Avoid magic numbers: use named constants or variables instead of literal 10.",
+        "Add minimal comments or Javadoc describing the purpose of the program if it isn’t self-evident.",
+        "Keep main small: delegate logic to other methods so main is an entry point only."
+    ]
+}
+```
 
 ##  Why This Project?
 
